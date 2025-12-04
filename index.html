@@ -199,9 +199,20 @@
             font-size: 12px;
             color: blue;
         }
+
+        .bouncing-card {
+            position: fixed;
+            width: 300px;
+            z-index: 9998;
+            pointer-events: none;
+            transition: filter 0.5s ease;
+        }
     </style>
 </head>
 <body>
+    <!-- DVD SCREENSAVER STYLE BOUNCING LOGO -->
+    <img id="bouncing-card" class="bouncing-card" src="https://www.mtgmate.com.au/logo-com-au-light.svg" alt="BOUNCING LOGO">
+
     <div class="under-construction">
         <span class="fire">🔥</span>
         <span class="fire">🔥</span>
@@ -230,7 +241,7 @@
 
         <hr>
 
-        <img class="card-image" src="https://cards.scryfall.io/large/front/3/4/34af1b0f-0b61-44eb-b6e7-9c1e4ef348f8.jpg?1737068706" alt="BADGERMOLE CUB - THE CARD I WANT TO BUY">
+        <img class="card-image" src="https://cards.scryfall.io/large/front/3/4/340c5799-4964-44dd-8c48-8f3f3aba5211.jpg?1764121140" alt="BADGERMOLE CUB - THE CARD I WANT TO BUY">
 
         <hr>
 
@@ -381,6 +392,56 @@
                 "!!! $100 CASH - BADGERMOLE CUB WANTED !!!";
             titleFlash = !titleFlash;
         }, 1000);
+
+        // DVD SCREENSAVER BOUNCING LOGO - just like the old days!
+        const bouncingCard = document.getElementById('bouncing-card');
+        let posX = 100;
+        let posY = 100;
+        let velX = 2;
+        let velY = 2;
+        let currentHue = 0;
+
+        function animateBounce() {
+            const cardWidth = bouncingCard.offsetWidth;
+            const cardHeight = bouncingCard.offsetHeight;
+            const maxX = window.innerWidth - cardWidth;
+            const maxY = window.innerHeight - cardHeight;
+
+            posX += velX;
+            posY += velY;
+
+            // Bounce off walls and change color - just like DVD!
+            let bounced = false;
+            if (posX <= 0 || posX >= maxX) {
+                velX = -velX;
+                posX = Math.max(0, Math.min(posX, maxX));
+                bounced = true;
+            }
+            if (posY <= 0 || posY >= maxY) {
+                velY = -velY;
+                posY = Math.max(0, Math.min(posY, maxY));
+                bounced = true;
+            }
+
+            if (bounced) {
+                currentHue = (currentHue + 60 + Math.random() * 60) % 360;
+                bouncingCard.style.filter = `hue-rotate(${currentHue}deg) saturate(2) brightness(1.2)`;
+            }
+
+            bouncingCard.style.left = posX + 'px';
+            bouncingCard.style.top = posY + 'px';
+
+            requestAnimationFrame(animateBounce);
+        }
+
+        // Start the bounce!
+        bouncingCard.onload = () => {
+            animateBounce();
+        };
+        // Also start if image already loaded
+        if (bouncingCard.complete) {
+            animateBounce();
+        }
     </script>
 </body>
 </html>
