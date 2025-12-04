@@ -36,6 +36,39 @@
             50% { transform: translateY(-20px); }
         }
 
+        @keyframes bounce-and-flip {
+            0% { transform: translateY(0) rotateY(0deg); }
+            4% { transform: translateY(-15px) rotateY(0deg); }
+            8% { transform: translateY(0) rotateY(0deg); }
+            12% { transform: translateY(-15px) rotateY(0deg); }
+            16% { transform: translateY(0) rotateY(0deg); }
+            20% { transform: translateY(-15px) rotateY(0deg); }
+            24% { transform: translateY(0) rotateY(0deg); }
+            28% { transform: translateY(-15px) rotateY(0deg); }
+            32% { transform: translateY(0) rotateY(0deg); }
+            36% { transform: translateY(-15px) rotateY(0deg); }
+            40% { transform: translateY(0) rotateY(0deg); }
+            44% { transform: translateY(-15px) rotateY(0deg); }
+            /* flip */
+            48% { transform: translateY(0) rotateY(0deg); }
+            50% { transform: translateY(-10px) rotateY(180deg); }
+            /* continue bouncing while flipped */
+            54% { transform: translateY(0) rotateY(180deg); }
+            58% { transform: translateY(-15px) rotateY(180deg); }
+            62% { transform: translateY(0) rotateY(180deg); }
+            66% { transform: translateY(-15px) rotateY(180deg); }
+            70% { transform: translateY(0) rotateY(180deg); }
+            74% { transform: translateY(-15px) rotateY(180deg); }
+            78% { transform: translateY(0) rotateY(180deg); }
+            82% { transform: translateY(-15px) rotateY(180deg); }
+            86% { transform: translateY(0) rotateY(180deg); }
+            90% { transform: translateY(-15px) rotateY(180deg); }
+            94% { transform: translateY(0) rotateY(180deg); }
+            /* flip back */
+            98% { transform: translateY(-10px) rotateY(360deg); }
+            100% { transform: translateY(0) rotateY(360deg); }
+        }
+
         @keyframes grow {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.2); }
@@ -54,6 +87,12 @@
             100% { background-color: #FF00FF; }
         }
 
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
         body {
             background: repeating-linear-gradient(
                 45deg,
@@ -65,56 +104,107 @@
             font-family: "Comic Sans MS", "Papyrus", cursive;
             text-align: center;
             cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="24" font-size="24">💰</text></svg>'), auto;
-            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
         }
 
         .container {
             background: linear-gradient(#000080, #800080);
             border: 10px ridge gold;
-            margin: 20px;
-            padding: 20px;
+            margin: 10px;
+            padding: 10px;
             box-shadow: 10px 10px 0px #FF00FF, -10px -10px 0px #00FFFF;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            overflow: hidden;
         }
 
         h1 {
-            font-size: 48px;
+            font-size: 36px;
             animation: rainbow 1s linear infinite, shake 0.3s linear infinite;
             text-shadow: 3px 3px #FF0000, -3px -3px #00FF00, 6px 6px #0000FF;
             background: yellow;
             border: 5px dashed red;
-            padding: 10px;
+            padding: 5px;
+            margin: 5px 0;
         }
 
         .blink {
             animation: blink 0.5s step-end infinite;
             color: #FFFF00;
-            font-size: 36px;
+            font-size: 24px;
             font-weight: bold;
+            margin: 5px 0;
         }
 
         .price {
-            font-size: 72px;
+            font-size: 48px;
             color: #00FF00;
             animation: grow 0.5s ease-in-out infinite, rainbow 0.5s linear infinite;
             text-shadow: 5px 5px #000000;
             background: black;
             display: inline-block;
-            padding: 20px;
+            padding: 10px;
             border: 8px double lime;
         }
 
         .card-image {
-            border: 10px groove gold;
+            border: 8px groove gold;
             animation: bounce 0.5s ease-in-out infinite;
             box-shadow: 0 0 30px #FFFF00, 0 0 60px #FF00FF;
-            max-width: 300px;
+            max-height: 25vh;
+            max-width: 90%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .card-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            perspective: 1000px;
+        }
+
+        .card-image-small {
+            border: 5px groove gold;
+            animation: bounce 0.5s ease-in-out infinite;
+            box-shadow: 0 0 20px #FFFF00, 0 0 40px #FF00FF;
+            height: 20vh;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .card-image-small:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .card-image-small:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .card-image-small:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .card-image-small:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .card-image-small:nth-child(5) {
+            animation-delay: 0.4s;
         }
 
         .marquee-container {
             background: black;
             overflow: hidden;
-            padding: 10px;
-            border: 5px solid red;
+            padding: 5px;
+            border: 3px solid red;
+            flex-shrink: 0;
         }
 
         .marquee-text {
@@ -122,17 +212,17 @@
             white-space: nowrap;
             animation: marquee 5s linear infinite;
             color: lime;
-            font-size: 24px;
+            font-size: 18px;
         }
 
         .fire {
-            font-size: 48px;
+            font-size: 32px;
             animation: spin 1s linear infinite;
             display: inline-block;
         }
 
         .money {
-            font-size: 36px;
+            font-size: 24px;
             animation: bounce 0.3s ease-in-out infinite;
             display: inline-block;
         }
@@ -162,9 +252,10 @@
 
         .under-construction {
             animation: flash-bg 0.5s linear infinite;
-            padding: 10px;
+            padding: 5px;
             font-weight: bold;
-            font-size: 24px;
+            font-size: 18px;
+            flex-shrink: 0;
         }
 
         .webring {
@@ -239,13 +330,15 @@
 
         <p class="blink">!!! I AM BUYING THIS CARD !!!</p>
 
-        <hr>
+        <div class="card-row">
+            <img class="card-image-small" src="https://cards.scryfall.io/large/front/3/4/340c5799-4964-44dd-8c48-8f3f3aba5211.jpg?1764121140" alt="BADGERMOLE CUB">
+            <img class="card-image-small" src="https://cards.scryfall.io/large/front/3/4/340c5799-4964-44dd-8c48-8f3f3aba5211.jpg?1764121140" alt="BADGERMOLE CUB">
+            <img class="card-image-small" src="https://cards.scryfall.io/large/front/3/4/340c5799-4964-44dd-8c48-8f3f3aba5211.jpg?1764121140" alt="BADGERMOLE CUB">
+            <img class="card-image-small" src="https://cards.scryfall.io/large/front/3/4/340c5799-4964-44dd-8c48-8f3f3aba5211.jpg?1764121140" alt="BADGERMOLE CUB">
+            <img class="card-image-small" src="https://cards.scryfall.io/large/front/3/4/340c5799-4964-44dd-8c48-8f3f3aba5211.jpg?1764121140" alt="BADGERMOLE CUB">
+        </div>
 
-        <img class="card-image" src="https://cards.scryfall.io/large/front/3/4/340c5799-4964-44dd-8c48-8f3f3aba5211.jpg?1764121140" alt="BADGERMOLE CUB - THE CARD I WANT TO BUY">
-
-        <hr>
-
-        <p style="color: white; font-size: 28px; text-shadow: 2px 2px black;">
+        <p style="color: white; font-size: 20px; text-shadow: 2px 2px black; margin: 5px 0;">
             <span class="fire">🔥</span>
             I WILL PAY YOU
             <span class="fire">🔥</span>
@@ -253,7 +346,7 @@
 
         <div class="price">$100 CASH!!!</div>
 
-        <p style="color: yellow; font-size: 24px;">
+        <p style="color: yellow; font-size: 20px; margin: 5px 0;">
             <span class="money">💰</span>
             <span class="money">💵</span>
             <span class="money">💰</span>
@@ -261,64 +354,12 @@
             <span class="money">💰</span>
         </p>
 
-        <hr>
-
-        <table class="contact-table">
-            <tr>
-                <td><b>Card Name:</b></td>
-                <td>Badgermole Cub</td>
-            </tr>
-            <tr>
-                <td><b>Set:</b></td>
-                <td>Tales of Middle-earth Art Series</td>
-            </tr>
-            <tr>
-                <td><b>My Offer:</b></td>
-                <td style="color: lime; font-size: 24px;"><b>$100.00 USD</b></td>
-            </tr>
-            <tr>
-                <td><b>Payment:</b></td>
-                <td>COLD HARD CASH 💵</td>
-            </tr>
-        </table>
-
-        <div class="guestbook">
-            <p><b>📧 EMAIL ME TO SELL YOUR CARD!!!</b></p>
-            <marquee behavior="alternate" scrollamount="3">
-                <font color="red" size="5"><b>CLICK HERE TO CONTACT ME!!!</b></font>
-            </marquee>
-        </div>
-
-        <hr>
-
-        <p class="blink" style="color: red; background: yellow; padding: 10px;">
+        <p class="blink" style="color: red; background: yellow; padding: 5px; margin: 5px 0;">
             ⚠️ DON'T MISS THIS OPPORTUNITY!!! ⚠️
         </p>
 
-        <div class="webring">
-            <font face="Arial" size="2">
-                <b>🌐 MTG Card Buyers WebRing 🌐</b><br>
-                [&lt;&lt; Prev] [Random] [Next &gt;&gt;]
-            </font>
-        </div>
-
-        <hr>
-
         <div class="counter">
             Visitors: <span id="visitor-count">000000</span>
-        </div>
-
-        <br><br>
-
-        <img src="https://web.archive.org/web/20091027065803im_/http://geocities.com/petsburgh/park/2096/anim_construction_worker.gif" alt="Under Construction" onerror="this.style.display='none'">
-
-        <p style="color: white; font-size: 14px;">
-            <i>Best viewed with Netscape Navigator 4.0</i><br>
-            <i>800x600 resolution</i>
-        </p>
-
-        <div class="geocities-ad">
-            This page hosted by <b>GeoCities</b> - Get your own Free Home Page!
         </div>
     </div>
 
@@ -337,14 +378,6 @@
         }
         setInterval(updateCounter, 2000);
 
-        // Random alert popups like the good old days
-        let alertShown = false;
-        setTimeout(() => {
-            if (!alertShown) {
-                alert("🎉 WELCOME TO MY BADGERMOLE CUB BUYLIST!!! 🎉\n\nI am buying Badgermole Cub for $100!!!\n\nContact me to sell yours!!!");
-                alertShown = true;
-            }
-        }, 1500);
 
         // Cursor trail effect
         const colors = ['#FF0000', '#FF7F00', '#FFFF00', '#00FF00', '#0000FF', '#8B00FF'];
